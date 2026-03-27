@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutriwise - Food Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='food.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Nutriwise</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/food-page">Food</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/user-log">Log</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/profile">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h5>Categories</h5>
+        <a href="/food-page?category=Drinks">Drinks</a>
+        <a href="/food-page?category=Smoothies">Smoothies</a>
+        <a href="/food-page?category=Salads">Salads</a>
+        <a href="/food-page?category=Oats">Oats</a>
+        <a href="/food-page?category=High Protein">High Protein</a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Food Items</h2>
+            <input type="text" class="form-control w-50" placeholder="Search for food..." id="searchFood">
+        </div>
+
+        <div class="recipes-container">
+            {% for food in food_items %}
+            <div class="recipe-card" data-category="{{ food['category'] }}" 
+                data-base-calories="{{ food['calories'] }}" 
+                data-base-proteins="{{ food['proteins'] }}" 
+                data-base-fats="{{ food['fats'] }}" 
+                data-base-carbs="{{ food['carbs'] }}" 
+                data-base-quantity="{{food['quantity']}}"
+                data-id="{{ food['id'] }}"
+                data-name="{{ food['food_name'] }}"
+                data-description="{{ food['description'] }}"
+                data-benefits="{{ food['benefits'] }}">
+                
+                <img src="{{ url_for('static', filename=food['image_path']) }}" alt="{{ food['food_name'] }}">
+                <h3 class="food-name">{{ food['food_name'] }}</h3>
+                <p class="calories">Calories: {{ food['calories'] }} kcal</p>
+                <p class="proteins">Proteins: {{ food['proteins'] }}g</p>
+                <p class="fats">Fats: {{ food['fats'] }}g</p>
+                <p class="carbs">Carbs: {{ food['carbs'] }}g</p>
+                <p class='quantity'>Quantity: {{ food['quantity'] }}</p>
+
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="decreaseQuantity(event)">-</button>
+                    <input type="text" value="1" class="quantity-input" readonly>
+                    <button class="quantity-btn" onclick="increaseQuantity(event)">+</button>
+                </div>
+
+                <div class="card-buttons">
+                    <button class="view-details-btn" onclick="openModal(event)">View Details</button>
+                    <button class="add-meal-btn" onclick="addMeal(event)">Add Meal</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Modal structure -->
+    <div id="foodDetailsModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-food-name"></h2>
+            <b>Description</b> <p id="modal-description"></p>
+            <b>Benefits</b> <p id="modal-benefits"></p>
+        </div>
+    </div>
+
+    <script>
+        // Example script to filter food cards
+        const searchInput = document.getElementById('searchFood');
+        searchInput.addEventListener('input', function () {
+            const filter = searchInput.value.toLowerCase();
+            const cards = document.querySelectorAll('.recipe-card');
+            cards.forEach(card => {
+                const title = card.querySelector('.food-name').textContent.toLowerCase();
+                card.style.display = title.includes(filter) ? 'block' : 'none';
+            });
+        });
+
+        // Function to open the modal and populate it with data
+        function openModal(event) {
+            const foodCard = event.target.closest('.recipe-card'); // Get the closest food card
+            const foodName = foodCard.getAttribute('data-name');
+            const foodDescription = foodCard.getAttribute('data-description');
+            const foodBenefits = foodCard.getAttribute('data-benefits');
+
+            // Populate modal content
+            document.getElementById('modal-food-name').textContent = foodName;
+            document.getElementById('modal-description').textContent = foodDescription;
+            document.getElementById('modal-benefits').textContent = foodBenefits;
+
+            // Show the modal
+            document.getElementById('foodDetailsModal').style.display = 'block';
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            document.getElementById('foodDetailsModal').style.display = 'none';
+        }
+            // Increase quantity
+            function increaseQuantity(event) {
+                const foodCard = event.target.closest('.recipe-card');
+                let quantityInput = foodCard.querySelector('.quantity-input');
+                let currentQuantity = parseInt(quantityInput.value);
+        
+                // Increase quantity
+                currentQuantity += 1;
+                quantityInput.value = currentQuantity;
+        
+                // Update nutritional values based on the new quantity
+                updateNutritionalValues(foodCard, currentQuantity);
+            }
+        
+            // Decrease quantity
+            function decreaseQuantity(event) {
+                const foodCard = event.target.closest('.recipe-card');
+                let quantityInput = foodCard.querySelector('.quantity-input');
+                let currentQuantity = parseInt(quantityInput.value);
+        
+                // Decrease quantity, ensuring it's never less than 1
+                if (currentQuantity > 1) {
+                    currentQuantity -= 1;
+                    quantityInput.value = currentQuantity;
+                    // Update nutritional values based on the new quantity
+                    updateNutritionalValues(foodCard, currentQuantity);
+                }
+            }
+        
+            // Function to update nutritional values based on quantity
+            function updateNutritionalValues(foodCard, quantity) {
+                // Get the base values stored in data attributes
+                const baseCalories = parseInt(foodCard.getAttribute('data-base-calories'));
+                const baseProteins = parseInt(foodCard.getAttribute('data-base-proteins'));
+                const baseFats = parseInt(foodCard.getAttribute('data-base-fats'));
+                const baseCarbs = parseInt(foodCard.getAttribute('data-base-carbs'));
+                const baseQuantity = parseInt(foodCard.getAttribute('data-base-quantity'))
+        
+                // Calculate the updated values
+                const updatedCalories = baseCalories * quantity;
+                const updatedProteins = baseProteins * quantity;
+                const updatedFats = baseFats * quantity;
+                const updatedCarbs = baseCarbs * quantity;
+                const updatedQuantity = baseQuantity * quantity
+        
+                // Update the values in the DOM
+                foodCard.querySelector('.calories').textContent = 'Calories: ' + updatedCalories + ' kcal';
+                foodCard.querySelector('.proteins').textContent = 'Proteins: ' + updatedProteins + 'g';
+                foodCard.querySelector('.fats').textContent = 'Fats: ' + updatedFats + 'g';
+                foodCard.querySelector('.carbs').textContent = 'Carbs: ' + updatedCarbs + 'g';
+                foodCard.querySelector('.quantity').textContent='Quantity: ' +updatedQuantity + 'g';
+            }
+        
+            function addMeal(event) {
+                var foodCard = event.target.closest('.recipe-card');
+                var foodId = foodCard.getAttribute('data-id');
+                var quantity = foodCard.querySelector('.quantity-input').value;
+            
+                fetch('/add-meal', {
+                    method: 'POST',
+                    body: new URLSearchParams({
+                        'food_id': foodId,
+                        'quantity': quantity
+                    }),
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        // Update the calorie chart
+                        updateCalorieChart(data.consumed_calories, data.remaining_calories);
+                        alert(data.message); // Display the success message
+                        
+                        // Fetch updated meal suggestion
+                        updateMealSuggestion();  
+                    } else if (data.status === 'error') {
+                        alert("Error adding meal: " + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+            }
+            
+            // Function to update meal suggestion dynamically
+            function updateMealSuggestion() {
+                var email = localStorage.getItem("user_email"); // Retrieve stored email
+                if (!email) {
+                    console.error("User email not found in localStorage!");
+                    return; // Exit if no email is found
+                }
+            
+                var today = new Date().toISOString().split('T')[0]; // Get today's date
+            
+                fetch('/get_meal_suggestion', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, date: today })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    document.getElementById("meal-suggestion").innerText = data.suggestion;
+                })
+                .catch(error => console.error("Error fetching meal suggestion:", error));
+            }
+            
+            function updateCalorieChart(consumed_calories, remaining_calories) {
+                calorieChart.data.datasets[0].data = [consumed_calories, remaining_calories];
+                calorieChart.update();
+            }
+            
+            
+        
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

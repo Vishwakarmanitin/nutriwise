@@ -1,0 +1,245 @@
+/* Reset some default styles */
+body, h1, h2, p {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+main p{
+    text-align:right;
+    font-size: 23px;
+    padding-right: 50px;
+}
+.welcome-image {
+    display: block; /* Ensures the image is treated as a block element */
+    margin: 0 auto; /* Centers the image horizontally */
+    max-width: 100%; /* Ensures the image does not overflow its container */
+    height: auto; /* Maintains the aspect ratio of the image */
+    padding-bottom: 20px; /* Adds space between the image and the heading */
+    padding-left: 790px;
+}
+
+h2{
+    text-align:right;
+    font-size: 50px;
+    padding-top: 5px;
+    padding-right: 90px;
+}
+
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px; /* Adjust as needed */
+    margin-right: 1px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    color: #2c3e50;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+.signup-button {
+    background-color: #27ae60;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 18px;
+    transition: background-color 0.3s;
+}
+
+.signup-button:hover {
+    background-color: #2ecc71;
+}
+
+
+
+
+main {
+    padding: 20px;
+    text-align: center;
+    background-image: url('images/background.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #333;
+    height: 600px;
+}
+
+
+
+/* Existing styles ... */
+.cards-container {
+    display: flex;
+    justify-content: space-around; /* Spaces the cards evenly */
+    flex-wrap: wrap; /* Ensures responsiveness */
+}
+
+.explore-card {
+    background-color: #f9f9f9;
+    width: 30%; /* Adjust width as per your design */
+    margin: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.explore-card img {
+    width: 100%;
+    height: 80%;
+    border-radius: 8px 8px 0 0;
+}
+
+.explore-card h3 {
+    font-size: 22px;
+    margin: 15px 0;
+    color: #004d4d;
+}
+
+.explore-card p {
+    font-size: 16px;
+    color: #666;
+}
+
+.explore-card:hover {
+    transform: translateY(-5px); /* Adds a hover effect */
+}
+
+.signup-form {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.signup-form h2 {
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.signup-form label {
+    display: block;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.signup-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.signup-form button {
+    background-color: #27ae60;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.signup-form button:hover {
+    background-color: #2ecc71;
+}
+
+footer {
+    background:linear-gradient(135deg, #cddbcb, #5ae061);
+    border-top: 1px solid #ddd;
+    padding: 20px 0;
+    text-align: left;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px; /* Adjust as needed */
+    margin: 10px;
+}
+
+.footer-section h3 {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.footer-section p,
+.footer-section ul,
+.footer-section li {
+    font-size: 14px;
+    color: #050000ec;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin: 5px 0;
+}
+
+.footer-section ul li a {
+    color: #000502;
+    text-decoration: none;
+}
+
+.footer-section ul li a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 10px 0;
+    border-top: 1px solid #ddd;
+    margin-top: 20px;
+}
+
+.footer-bottom p {
+    font-size: 14px;
+    color: #0c0000;
+}
+

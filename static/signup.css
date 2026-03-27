@@ -1,0 +1,54 @@
+/* Apply a background image with blur effect */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #28a745;
+}
+
+
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Form and Container Styling */
+h2 {
+    font-weight: bold;
+    color: #333;
+}
+
+p {
+    color: #666;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.btn-outline-dark {
+    border: 1px solid #ddd;
+    background-color: #fff;
+    color: #333;
+    font-weight: 500;
+}
+
+.btn-outline-dark:hover {
+    background-color: #f8f9fa;
+    color: #000;
+}
+
+img {
+    object-fit: cover;
+}
+
+/* Container Sizing */
+.row {
+    border-radius: 15px;
+    overflow: hidden;
+}

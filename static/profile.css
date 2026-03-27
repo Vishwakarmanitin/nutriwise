@@ -1,0 +1,98 @@
+/* profile.css */
+
+body {
+    font-family: sans-serif; /* Use a default sans-serif font */
+    background-color: #f8f9fa; /* Light gray background */
+}
+
+.container {
+    margin-top: 50px; /* Adjust as needed */
+}
+
+.card {
+    margin-bottom: 20px; /* Space between cards */
+    border: none; /* Remove default card border */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+}
+
+.card-title {
+    font-weight: bold;
+    margin-bottom: 15px; /* Space below the title */
+}
+
+.card-body {
+    padding: 20px;
+}
+
+p strong {
+    font-weight: bold;
+}
+
+.progress {
+    margin-top: 20px;
+    height: 20px; /* Set a fixed height for the progress bar */
+    background-color: #e9ecef; /* Light gray background for the progress bar container */
+    border-radius: 5px; /* Rounded corners for the progress bar */
+    overflow: hidden; /* Hide any overflowing content */
+}
+
+.progress-bar {
+    background-color: #28a745; /* Green */
+    border-radius: 5px; /* Rounded corners for the progress bar */
+    color: white; /* White text for better contrast */
+    display: flex; /* Use flexbox for alignment */
+    align-items: center; /* Vertically center the text */
+    justify-content: center; /* Horizontally center the text */
+    font-size: 14px; /* Adjust font size as needed */
+}
+
+/* Modal Styling */
+.modal-content {
+    border: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.modal-title {
+    font-weight: bold;
+}
+
+.modal-body label {
+    font-weight: bold;
+}
+
+.modal-body input[type="number"],
+.modal-body select {
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding: 8px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0069d9;
+    border-color: #0062cc;
+}
+/* Profile Logo */
+.profile-logo {
+    width: 150px; /* Adjust size as needed */
+    height: 150px;
+    border-radius: 50%; /* Make it circular */
+    object-fit: cover; /* Prevent image distortion */
+    border: 3px solid white; /* Add a white border */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Add a subtle shadow */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .col-md-4, .col-md-8 {
+        margin-bottom: 20px; /* Stack cards vertically on smaller screens */
+    }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutriwise Explore Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.jpeg') }}" alt="Nutriwise Logo"> <!-- Replace with your logo file -->
+                <h1>Nutriwise</h1>
+            </div>
+            <nav>
+                <a href="{{ url_for('signup') }}" class="signup-button">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <img src="{{ url_for('static', filename='images/logo1.png') }}" alt="Welcome Image" class="welcome-image"> 
+        <h2>Welcome to Nutriwise</h2>
+        <p>Explore our features and get personalized nutrition insights!</p>
+
+        <!-- Add more content here -->
+    </main>
+    <br>
+    <br>
+
+    <section id="explore-cards" class="content-section">
+        <div class="cards-container">
+            <div class="explore-card">
+                <img src="{{ url_for('static', filename='images/exercise.jpeg') }}" alt="Exercise">
+                <h3>Exercise</h3>
+                <p>Exercise is essential for physical fitness and mental well-being.</p>
+            </div>
+            <div class="explore-card">
+                <img src="{{ url_for('static', filename='images/progess_track.jpeg') }}" alt="Progress Track">
+                <h3>Progress Track</h3>
+                <p>Monitor your advancements towards specific goals.</p>
+            </div>
+            <div class="explore-card">
+                <img src="{{ url_for('static', filename='images/receipe.jpeg') }}" alt="Recipe">
+                <h3>Recipe</h3>
+                <p>Prepare and cook nutritious dishes with detailed instructions.</p>
+            </div>
+        </div>
+    </section>
+
+    <br>
+    <br>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@nutriwise.com</p>
+                <p>Phone: +91 8828358105</p>
+                <p>Address: 123 Nutriwise Lane, Healthy City, Wellness State</p>
+            </div>
+            <div class="footer-section social-media">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="https://www.facebook.com" target="_blank">Facebook</a></li>
+                    <li><a href="https://www.twitter.com" target="_blank">Twitter</a></li>
+                    <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+                    <li><a href="https://www.linkedin.com" target="_blank">LinkedIn</a></li>
+                </ul>
+            </div>
+            <div class="footer-section about-us">
+                <h3>About Us</h3>
+                <p>Nutriwise is dedicated to providing personalized nutrition insights and healthy living tips. Our mission is to empower individuals to make informed dietary choices and lead a balanced life.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Nutriwise. All rights reserved.</p>
+        </div>
+    </footer>
+    
+</body>
+</html>

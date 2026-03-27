@@ -1,0 +1,121 @@
+<html>
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> <!-- Include jQuery -->
+    </head>
+    <body>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">Nutriwise</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/food-page">Food</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/user-log">Log</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/profile">Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/logout">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <h2>Your Meal Log</h2>
+            {% if meals %}
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Meal Name</th>
+                            <th>Calories</th>
+                            <th>Proteins</th>
+                            <th>Fats</th>
+                            <th>Carbs</th>
+                            <th>Quantity</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mealTableBody">
+                        {% for meal in meals %}
+                            <tr id="meal-{{ meal['id'] }}">
+                                <td><img src="{{ url_for('static', filename=meal['image_path']) }}" alt="{{ meal['meal_name'] }}" width="50"></td>
+                                <td>{{ meal['meal_name'] }}</td>
+                                <td>{{ meal['calories'] }} kcal</td>
+                                <td>{{ meal['proteins'] }}g</td>
+                                <td>{{ meal['fats'] }}g</td>
+                                <td>{{ meal['carbs'] }}g</td>
+                                <td>{{ meal['quantity'] }}</td>
+                                <td>{{ meal['date'] }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-danger delete-btn" data-id="{{ meal['id'] }}">Delete</button>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No meals logged yet.</p>
+            {% endif %}
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const deleteButtons = document.querySelectorAll('.delete-btn');
+        
+                deleteButtons.forEach(button => {
+                    button.addEventListener('click', function () {
+                        const mealId = this.getAttribute('data-id');
+                        const row = this.closest('tr'); // Get the row containing the delete button
+        
+                        if (confirm("Are you sure you want to delete this meal?")) {
+                            fetch(`/delete-meal/${mealId}`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                }
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.status === 'success') {
+                                        // Remove the row from the table
+                                        row.remove();
+        
+                                        // Update the calorie chart
+                                        updateCalorieChart(data.consumed, data.remaining);
+        
+                                        alert("Meal deleted successfully.");
+                                    } else {
+                                        alert("Error deleting meal: " + data.message);
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error("Error:", error);
+                                });
+                        }
+                    });
+                });
+        
+                function updateCalorieChart(consumed, remaining) {
+                    calorieChart.data.datasets[0].data = [consumed, remaining];
+                    calorieChart.update(); // Refresh the chart
+                }
+                
+            });
+        </script>
+    </body>
+</html>

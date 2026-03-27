@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutriwise - Easy Meal Tracking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Nutriwise</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/food-page">Food</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/user-log">Log</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/profile">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-4">
+        <!-- Welcome Message -->
+        <div class="row mb-4">
+            <div class="col-md-12 text-center">
+                <h1>Welcome to Nutriwise, Your Easy Meal Tracking System!</h1>
+                <p class="lead">Track your daily meals, set your goals, and stay healthy!</p>
+            </div>
+        </div>
+
+        <!-- Progress Overview Section -->
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Daily Calorie Intake</h5>
+                        <p class="card-text">Total calories you should consume today based on your goal.</p>
+                        <canvas id="calorieChart" width="200" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Weekly Progress of Calories</h5>
+                        <p class="card-text">Calories achieved weekly.</p>
+                        <canvas id="caloriesProgressChart" width="200" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Goal Progress</h5>
+                        <p class="card-text">Progress towards your weight goal.</p>
+                        <canvas id="goalProgressChart" width="200" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+
+    </div>
+    <!-- Recommendation and Prediction Section -->
+<div class="row mt-4">
+    <!-- Meal Suggestion Card -->
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Meal Suggestion</h5>
+                <p class="card-text">Based on your daily intake, we recommend a balanced meal.</p>
+                <ul id="meal-list" class="list-group">
+                    <li class="list-group-item">Loading...</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercise Recommendation Card -->
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Exercise Recommendation</h5>
+                <p class="card-text">To meet your goals, try these exercises.</p>
+                <ul class="list-group">
+                    <li class="list-group-item">30 min Cardio</li>
+                    <li class="list-group-item">15 min Strength Training</li>
+                    <li class="list-group-item">10 min Stretching</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prediction Card -->
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Health Prediction</h5>
+                <p class="card-text">Based on your current progress, your estimated goal completion:</p>
+                <h4 class="text-success">In 4 Weeks</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2025 Nutriwise. All rights reserved.</p>
+    </footer>
+
+
+  
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script>
+        var ctx1 = document.getElementById('calorieChart').getContext('2d');
+        var calorieChart = new Chart(ctx1, {
+            type: 'pie',
+            data: {
+                labels: ['Consumed', 'Remaining'],
+                datasets: [{
+                    data: [{{ consumed_calories_today }}, {{ remaining_calories_today }}],
+                    backgroundColor: ['#90EE90', '#FF6347'],
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                // Add these for better display:
+                title: {
+                    display: true,
+                    text: 'Daily Calorie Distribution'
+                },
+                elements: {  // Show percentages on the pie chart
+                    arc: {
+                        borderWidth: 0 // Remove border between segments
+                    }
+                },
+                plugins: {
+                    datalabels: { // For data labels on pie chart segments
+                        formatter: (value, context) => {
+                            let total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            return `${Math.round(value / total * 100)}%`;
+                        },
+                        color: '#fff', // White text color
+                        font: {
+                            weight: 'bold'
+                        }
+                    }
+                }
+
+            }
+        });
+        
+
+
+        // Remaining Calories Chart
+        var ctx = document.getElementById('caloriesProgressChart').getContext('2d');
+        var caloriesProgressChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ dates|tojson }},
+                datasets: [{
+                    label: 'Calories Consumed',
+                    data: {{ consumed_calories_by_date|tojson }},
+                    backgroundColor: '#FF6347',
+                    borderColor: '#FF6347',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                responsive: true
+            }
+        });
+
+        // Goal Progress Chart
+        var ctx3 = document.getElementById('goalProgressChart').getContext('2d');
+        var goalProgressChart = new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: ['Current Weight', 'Target Weight'],
+                datasets: [{
+                    label: 'Weight Progress',
+                    data: [{{ current_weight }}, {{ target_weight }}],  // Dynamic data from Flask
+                    backgroundColor: ['#FF6347', '#90EE90'],  // Green for current weight, Orange for target weight
+                    borderColor: '#FF6347', 
+                    borderWidth: 1
+                }]
+            }
+        });
+
+        document.querySelectorAll('.add-meal-button').forEach(button => {
+            button.addEventListener('click', function () {
+                const foodId = this.dataset.foodId;
+                const quantity = document.querySelector(`#quantity-${foodId}`).value;
+        
+                fetch('/add-meal', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ food_id: foodId, quantity: quantity })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        // Update the chart with new remaining and consumed calories
+                        updateCalorieChart(data.consumed_calories, data.remaining_calories);
+                    } else {
+                        alert('Error adding meal. Please try again.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            });
+        });
+        
+        function updateCalorieChart(consumed, remaining) {
+            calorieChart.data.datasets[0].data = [consumed, remaining];
+            calorieChart.update();
+        }
+        
+        
+        document.addEventListener("DOMContentLoaded", function () {
+            fetchMealSuggestions();
+        });
+    
+        document.addEventListener("DOMContentLoaded", function () {
+            fetchUserEmail();
+        });
+    
+        function fetchUserEmail() {
+            fetch("/get_user_email")
+                .then(response => response.json())
+                .then(data => {
+                    if (data.email) {
+                        localStorage.setItem("user_email", data.email);
+                        fetchMealSuggestions(data.email);
+                    } else {
+                        console.error("User email not found.");
+                    }
+                })
+                .catch(error => {
+                    console.error("Error fetching user email:", error);
+                });
+        }
+        
+        function fetchMealSuggestions(userEmail) {
+            console.log("Fetching meal suggestions for:", userEmail);
+        
+            fetch('/get_meal_suggestion', {  
+                method: 'POST',  
+                headers: { 'Content-Type': 'application/json' },  
+                body: JSON.stringify({ email: userEmail, date: new Date().toISOString().split('T')[0] })  
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Meal suggestion response:", data); // Debugging log
+        
+                const mealList = document.getElementById("meal-list");
+                mealList.innerHTML = "";  // Clear existing items
+        
+                if (data.suggested_meals && Array.isArray(data.suggested_meals)) {
+                    data.suggested_meals.forEach(meal => {
+                        let mealItem = document.createElement("li");
+                        mealItem.className = "list-group-item";
+                        mealItem.textContent = `${meal.name} - ${meal.calories} kcal`;
+                        mealList.appendChild(mealItem);
+                    });
+                } else {
+                    mealList.innerHTML = "<li class='list-group-item'>No suitable meal suggestions found.</li>";
+                }
+            })
+            .catch(error => {
+                console.error("Error fetching meal suggestions:", error);
+            });
+        }
+        
+        
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

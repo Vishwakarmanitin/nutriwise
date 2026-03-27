@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Animation with Poem</title>
+  <style>
+    body, html {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    }
+
+    .bg_heart {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: #ff4e50;
+      transform: rotate(-45deg);
+      top: 110%;
+      left: 50%;
+      margin-left: -25px;
+      animation: love 3s ease-in-out infinite;
+    }
+
+    .heart:before, .heart:after {
+      content: "";
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: #ff4e50;
+      border-radius: 50%;
+    }
+
+    .heart:before {
+      top: -25px;
+      left: 0;
+    }
+
+    .heart:after {
+      left: 25px;
+      top: 0;
+    }
+
+    @keyframes love {
+      0% {
+        top: 110%;
+        opacity: 0;
+        transform: scale(0.5) rotate(-45deg);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        top: -10%;
+        opacity: 0;
+        transform: scale(1.5) rotate(-45deg);
+      }
+    }
+
+    .container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.5em;
+      max-width: 700px;
+      margin: auto;
+      color: black;
+    }
+
+    .animated-hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .animated-hearts .heart {
+      animation-duration: calc(2s + (random() * 2s));
+      animation-delay: calc(random() * 2s);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg_heart"></div>
+
+  <!-- Floating hearts -->
+  <div class="animated-hearts">
+    <div class="heart" style="left: 20%;"></div>
+    <div class="heart" style="left: 40%;"></div>
+    <div class="heart" style="left: 60%;"></div>
+    <div class="heart" style="left: 80%;"></div>
+  </div>
+
+  <div class="container">
+    <h1>"4 Months of Our Life's"</h1>
+    <p>
+      Tu pass ho toh din ka har ek pal aacha lagta hai,<br>
+      Tum naa ho toh yeh dil tumhare yaadon mein khoya rehta hai,<br><br>
+    
+      Tu mere jeevan mein hoke rehna yehi meri wish hai,<br>
+      Tu hi bas tu hi toh meri jeene ki khawish hai.<br><br>
+      ------------------------------------------------<br>
+      Likhavat ki kahani nahi, bhari huyi zindagi chahiye<br>
+      Tumhare sath ek ek pal mein, 10 pal ki khushiyan chahiye<br><br>
+      Mere kadam kahin par bhi chalne lagein jayein<br>
+      Bas uss safar mein pyaar bhara tumhara saath chahiye<br><br>
+    
+      Safar ki shurvat se leke aakhir tak<br>
+      Mujhe mera haath tumhare haathon mein chahiye <br><br>
+    
+      Iss pyaar ki nayi aur anokhi kahani mein<br>
+      Mujhe tumhari jaisi nahi, bas tu hi chahiye
+    </p>
+  </div>
+</body>
+</html>

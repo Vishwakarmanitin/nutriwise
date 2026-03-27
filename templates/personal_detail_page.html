@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='personal_detail.css') }}">
+    <script>
+        function validateForm(event) {
+            // Get form field values
+            const age = parseInt(document.getElementById('age').value);
+            const weight = parseInt(document.getElementById('weight').value);
+            const targetWeight = parseInt(document.getElementById('targetWeight').value);
+            const goal = document.getElementById('goal').value;
+
+            // Validation messages
+            if (age < 18) {
+                alert('Age must be 18 or older.');
+                event.preventDefault();
+                return false;
+            }
+            if (weight <= 20) {
+                alert('Weight must be more than 20 kg.');
+                event.preventDefault();
+                return false;
+            }
+            if (goal === "gain" && targetWeight <= weight) {
+                alert('For "Gain Weight" goal, target weight must be greater than the current weight.');
+                event.preventDefault();
+                return false;
+            }
+            if (goal === "lose" && targetWeight >= weight) {
+                alert('For "Lose Weight" goal, target weight must be less than the current weight.');
+                event.preventDefault();
+                return false;
+            }
+            if (goal === "maintain" && targetWeight !== weight) {
+                alert('For "Maintain Weight" goal, target weight must equal the current weight.');
+                event.preventDefault();
+                return false;
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2 class="text-center">Personal Details</h2>
+            <form action="/personal-detail" method="POST" onsubmit="validateForm(event)">
+                <!-- Gender -->
+                <div class="mb-3">
+                    <label for="gender" class="form-label">Gender</label>
+                    <select id="gender" name="gender" class="form-select" required>
+                        <option value="" disabled selected>Select your gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Age -->
+                <div class="mb-3">
+                    <label for="age" class="form-label">Age (Years)</label>
+                    <input type="number" id="age" name="age" class="form-control" placeholder="Enter your age" required>
+                </div>
+
+                <!-- Height -->
+                <div class="mb-3">
+                    <label for="height" class="form-label">Height (cm)</label>
+                    <input type="number" id="height" name="height" class="form-control" placeholder="Enter your height in cm" required>
+                </div>
+
+                <!-- Weight -->
+                <div class="mb-3">
+                    <label for="weight" class="form-label">Weight (kg)</label>
+                    <input type="number" id="weight" name="weight" class="form-control" placeholder="Enter your weight in kg" required>
+                </div>
+
+                <!-- Goal -->
+                <div class="mb-3">
+                    <label for="goal" class="form-label">Goal</label>
+                    <select id="goal" name="goal" class="form-select" required>
+                        <option value="" disabled selected>Select your goal</option>
+                        <option value="maintain">Maintain Weight</option>
+                        <option value="lose">Lose Weight</option>
+                        <option value="gain">Gain Weight</option>
+                    </select>
+                </div>
+
+                <!-- Target Weight -->
+                <div class="mb-3">
+                    <label for="targetWeight" class="form-label">Target Weight (kg)</label>
+                    <input type="number" id="targetWeight" name="targetWeight" class="form-control" placeholder="Enter your target weight" required>
+                </div>
+
+                <!-- Activity Level -->
+                <div class="mb-3">
+                    <label for="activityLevel" class="form-label">Activity Level</label>
+                    <select id="activityLevel" name="activityLevel" class="form-select" required>
+                        <option value="" disabled selected>Select your activity level</option>
+                        <option value="sedentary">Sedentary (little or no exercise)</option>
+                        <option value="light">Lightly Active (light exercise/sports 1-3 days/week)</option>
+                        <option value="moderate">Moderately Active (moderate exercise/sports 3-5 days/week)</option>
+                        <option value="active">Very Active (hard exercise/sports 6-7 days/week)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Save Details</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

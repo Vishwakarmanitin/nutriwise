@@ -1,0 +1,210 @@
+/* General Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #343a40;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.card-text {
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100%;
+    background-color: #343a40;
+    padding: 20px;
+    color: #fff;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h5 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.125rem;
+    margin: 10px 0;
+    transition: color 0.3s ease;
+}
+
+.sidebar a:hover {
+    color: #90EE90;
+}
+
+/* Content Styling */
+.content {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+#searchFood {
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    width: 50%;
+}
+
+/* Food Card Styling */
+.recipes-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px; /* Add space between rows and cards */
+    padding: 10px; /* Optional padding */
+}
+
+.recipe-card {
+    background-color: #f9f9f9;
+    flex: 1 1 calc(25% - 20px); /* Adjust for 4 cards per row (adjust width as needed) */
+    max-width: calc(25% - 20px); /* Max width for responsiveness */
+    margin: 10px 0; /* Vertical margin between rows */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    padding: 10px;
+    border-radius: 7px;
+    transition: transform 0.3s;
+}
+
+.recipe-card img {
+    width: 100%; /* Make the image responsive */
+    height: 200px; /* Maintain aspect ratio */
+    border-radius: 8px 8px 0 0;
+}
+
+.recipe-card h3 {
+    font-size: 15px;
+    margin: 5px 0;
+    color: #004d4d;
+}
+
+.recipe-card p {
+    font-size: 15px;
+    color: #666;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+}
+
+.recipe-card.active {
+    display: block;
+}
+
+.quantity-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0; /* Space above and below */
+}
+
+.quantity-btn {
+    padding: 5px 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 0 5px; /* Space between buttons */
+    transition: background-color 0.3s;
+}
+
+.quantity-btn:hover {
+    background-color: #45a049;
+}
+
+.quantity-input {
+    width: 40px; /* Fixed width for the input */
+    text-align: center; /* Center the text */
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    margin: 0 5px; /* Space around the input */
+}
+
+
+/* Button styles */
+.card-buttons {
+    display: flex;
+    justify-content: center; /* Center the buttons */
+    margin-top: 10px;
+}
+
+.card-buttons button {
+    margin: 5px;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.card-buttons button:hover {
+    background-color: #45a049;
+}
+
+/* Modal styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black with opacity */
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on your design */
+}
+
+.close-btn {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    float: right;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
