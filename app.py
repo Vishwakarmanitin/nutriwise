@@ -14,10 +14,10 @@ import pandas as pd
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = '5c59a3ef-dfef-465c-8e1c-d96a3bf1094f'
-app.config['OAUTH2_CLIENT_ID'] = '112180525297-qal8m23pqvanng95n3e2k2gp5mecqile.apps.googleusercontent.com'
-app.config['OAUTH2_CLIENT_SECRET'] = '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'
-app.config['OAUTH2_META_URL'] = 'https://accounts.google.com/.well-known/openid-configuration'
+app.config['SECRET_KEY'] = 'your_secret_key'
+app.config['OAUTH2_CLIENT_ID'] = 'your_client_id'
+app.config['OAUTH2_CLIENT_SECRET'] = 'enter_data'
+app.config['OAUTH2_META_URL'] = 'meta_url'
 
 oauth = OAuth(app)
 oauth.register(
